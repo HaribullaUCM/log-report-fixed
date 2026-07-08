@@ -19,7 +19,7 @@ with open("/app/report.json", "w") as out:
         {
             "total_requests": total,
             "unique_ips": len(ips),
-            "top_path": paths.most_common(1)[0][0],
+            "top_path": sorted(paths.items(), key=lambda item: (-item[1], item[0]))[0][0],
         },
         out,
     )
